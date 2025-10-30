@@ -1,10 +1,12 @@
-import Foundation
 import AVFoundation
+import Foundation
 import Speech
 
+@available(iOS 26.0, macOS 26.0, *)
 extension SpeechDetector: @retroactive SpeechModule, @unchecked @retroactive Sendable {}
 
 @MainActor
+@available(iOS 26.0, macOS 26.0, *)
 extension SpeechSession {
 
     // MARK: - Transcriber Setup and Cleanup

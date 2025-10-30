@@ -1,7 +1,7 @@
 @preconcurrency import AVFoundation
 
 // MARK: - Buffer Converter (from Apple's sample)
-
+@available(iOS 26.0, macOS 26.0, *)
 class BufferConverter: @unchecked Sendable {
     private var converter: AVAudioConverter?
 

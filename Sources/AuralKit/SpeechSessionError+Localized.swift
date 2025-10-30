@@ -1,11 +1,13 @@
 import Foundation
 
-public extension SpeechSessionError {
-    var errorDescription: String? {
+@available(iOS 26.0, macOS 26.0, *)
+extension SpeechSessionError {
+    public var errorDescription: String? {
         switch self {
         case .microphonePermissionDenied:
-            return NSLocalizedString("Microphone permission denied. Please grant microphone access in Settings.",
-                                     comment: "Error when microphone permission is not granted")
+            return NSLocalizedString(
+                "Microphone permission denied. Please grant microphone access in Settings.",
+                comment: "Error when microphone permission is not granted")
 
         case .speechRecognitionPermissionDenied:
             return NSLocalizedString(
@@ -14,25 +16,31 @@ public extension SpeechSessionError {
             )
 
         case .unsupportedLocale(let locale):
-            return String(format: NSLocalizedString("The locale '%@' is not supported by SpeechAnalyzer.",
-                                                   comment: "Error when specified locale is not supported"),
-                          locale.identifier)
+            return String(
+                format: NSLocalizedString(
+                    "The locale '%@' is not supported by SpeechAnalyzer.",
+                    comment: "Error when specified locale is not supported"),
+                locale.identifier)
 
         case .recognitionStreamSetupFailed:
-            return NSLocalizedString("Failed to set up speech recognition stream.",
-                                     comment: "Error when speech recognition stream setup fails")
+            return NSLocalizedString(
+                "Failed to set up speech recognition stream.",
+                comment: "Error when speech recognition stream setup fails")
 
         case .invalidAudioDataType:
-            return NSLocalizedString("Invalid audio data type provided.",
-                                     comment: "Error when audio data type is invalid")
+            return NSLocalizedString(
+                "Invalid audio data type provided.",
+                comment: "Error when audio data type is invalid")
 
         case .bufferConverterCreationFailed:
-            return NSLocalizedString("Failed to create audio buffer converter.",
-                                     comment: "Error when audio buffer converter creation fails")
+            return NSLocalizedString(
+                "Failed to create audio buffer converter.",
+                comment: "Error when audio buffer converter creation fails")
 
         case .conversionBufferCreationFailed:
-            return NSLocalizedString("Failed to create audio conversion buffer.",
-                                     comment: "Error when audio conversion buffer creation fails")
+            return NSLocalizedString(
+                "Failed to create audio conversion buffer.",
+                comment: "Error when audio conversion buffer creation fails")
 
         case .audioConversionFailed(let underlyingError):
             if let underlyingError {
@@ -44,13 +52,16 @@ public extension SpeechSessionError {
                     underlyingError.localizedDescription
                 )
             }
-            return NSLocalizedString("Audio conversion failed.",
-                                     comment: "Error when audio conversion fails")
+            return NSLocalizedString(
+                "Audio conversion failed.",
+                comment: "Error when audio conversion fails")
 
         case .audioFileNotFound(let url):
-            return String(format: NSLocalizedString("Audio file not found at path %@.",
-                                                   comment: "Error when the requested audio file cannot be located"),
-                          url.path)
+            return String(
+                format: NSLocalizedString(
+                    "Audio file not found at path %@.",
+                    comment: "Error when the requested audio file cannot be located"),
+                url.path)
 
         case .audioFileInvalidURL(let url):
             return String(
@@ -71,9 +82,11 @@ public extension SpeechSessionError {
             )
 
         case .audioFileUnsupportedFormat(let description):
-            return String(format: NSLocalizedString("Audio file format is not supported: %@.",
-                                                   comment: "Error when audio file format cannot be processed"),
-                          description)
+            return String(
+                format: NSLocalizedString(
+                    "Audio file format is not supported: %@.",
+                    comment: "Error when audio file format cannot be processed"),
+                description)
 
         case .audioFileTooLong(let maximum, let actual):
             let maximumFormatted = String(format: "%.2f", maximum)
@@ -97,12 +110,14 @@ public extension SpeechSessionError {
                     underlyingError.localizedDescription
                 )
             }
-            return NSLocalizedString("Failed to read audio file.",
-                                     comment: "Error when reading audio file fails")
+            return NSLocalizedString(
+                "Failed to read audio file.",
+                comment: "Error when reading audio file fails")
 
         case .modelDownloadNoInternet:
-            return NSLocalizedString("Speech model download failed. No internet connection detected.",
-                                     comment: "Error when device is offline during model download")
+            return NSLocalizedString(
+                "Speech model download failed. No internet connection detected.",
+                comment: "Error when device is offline during model download")
 
         case .modelDownloadFailed(let underlyingError):
             if let underlyingError {
@@ -114,8 +129,9 @@ public extension SpeechSessionError {
                     underlyingError.localizedDescription
                 )
             }
-            return NSLocalizedString("Speech model download failed.",
-                                     comment: "Generic model download failure")
+            return NSLocalizedString(
+                "Speech model download failed.",
+                comment: "Generic model download failure")
 
         case .modelReservationFailed(let locale, let underlyingError):
             return String(
@@ -128,9 +144,11 @@ public extension SpeechSessionError {
             )
 
         case .contextSetupFailed(let underlyingError):
-            return String(format: NSLocalizedString("Failed to set up analysis context: %@",
-                                                   comment: "Error when analysis context setup fails"),
-                          underlyingError.localizedDescription)
+            return String(
+                format: NSLocalizedString(
+                    "Failed to set up analysis context: %@",
+                    comment: "Error when analysis context setup fails"),
+                underlyingError.localizedDescription)
 
         case .customVocabularyRequiresIdleSession:
             return NSLocalizedString(
@@ -164,39 +182,47 @@ public extension SpeechSessionError {
         }
     }
 
-    var failureReason: String? {
+    public var failureReason: String? {
         switch self {
         case .microphonePermissionDenied:
-            return NSLocalizedString("The app requires microphone access to record audio for transcription.",
-                                     comment: "Failure reason for microphone permission error")
+            return NSLocalizedString(
+                "The app requires microphone access to record audio for transcription.",
+                comment: "Failure reason for microphone permission error")
 
         case .speechRecognitionPermissionDenied:
-            return NSLocalizedString("The app requires speech recognition access to convert speech to text.",
-                                     comment: "Failure reason for speech recognition permission error")
+            return NSLocalizedString(
+                "The app requires speech recognition access to convert speech to text.",
+                comment: "Failure reason for speech recognition permission error")
 
         case .unsupportedLocale:
-            return NSLocalizedString("The selected language is not available on this device.",
-                                     comment: "Failure reason for unsupported locale error")
+            return NSLocalizedString(
+                "The selected language is not available on this device.",
+                comment: "Failure reason for unsupported locale error")
 
         case .recognitionStreamSetupFailed:
-            return NSLocalizedString("Unable to initialize the speech recognition system.",
-                                     comment: "Failure reason for recognition stream setup error")
+            return NSLocalizedString(
+                "Unable to initialize the speech recognition system.",
+                comment: "Failure reason for recognition stream setup error")
 
         case .invalidAudioDataType:
-            return NSLocalizedString("The audio format is not compatible with speech recognition.",
-                                     comment: "Failure reason for invalid audio data type error")
+            return NSLocalizedString(
+                "The audio format is not compatible with speech recognition.",
+                comment: "Failure reason for invalid audio data type error")
 
         case .bufferConverterCreationFailed, .conversionBufferCreationFailed, .audioConversionFailed:
-            return NSLocalizedString("Unable to process the audio data for speech recognition.",
-                                     comment: "Failure reason for audio processing errors")
+            return NSLocalizedString(
+                "Unable to process the audio data for speech recognition.",
+                comment: "Failure reason for audio processing errors")
 
         case .audioFileNotFound:
-            return NSLocalizedString("The specified audio file could not be found.",
-                                     comment: "Failure reason for missing audio file")
+            return NSLocalizedString(
+                "The specified audio file could not be found.",
+                comment: "Failure reason for missing audio file")
 
         case .audioFileInvalidURL:
-            return NSLocalizedString("Only local file URLs are supported for offline transcription.",
-                                     comment: "Failure reason for invalid audio file URL")
+            return NSLocalizedString(
+                "Only local file URLs are supported for offline transcription.",
+                comment: "Failure reason for invalid audio file URL")
 
         case .audioFileOutsideAllowedDirectories:
             return NSLocalizedString(
@@ -205,16 +231,19 @@ public extension SpeechSessionError {
             )
 
         case .audioFileUnsupportedFormat:
-            return NSLocalizedString("The audio encoding is not compatible with the transcription pipeline.",
-                                     comment: "Failure reason for unsupported audio file format")
+            return NSLocalizedString(
+                "The audio encoding is not compatible with the transcription pipeline.",
+                comment: "Failure reason for unsupported audio file format")
 
         case .audioFileTooLong:
-            return NSLocalizedString("The audio file is longer than the allowed duration for offline transcription.",
-                                     comment: "Failure reason when audio file exceeds maximum duration")
+            return NSLocalizedString(
+                "The audio file is longer than the allowed duration for offline transcription.",
+                comment: "Failure reason when audio file exceeds maximum duration")
 
         case .audioFileReadFailed:
-            return NSLocalizedString("The audio samples could not be read from disk.",
-                                     comment: "Failure reason when audio file reading fails")
+            return NSLocalizedString(
+                "The audio samples could not be read from disk.",
+                comment: "Failure reason when audio file reading fails")
 
         case .modelDownloadNoInternet:
             return NSLocalizedString(
@@ -223,8 +252,9 @@ public extension SpeechSessionError {
             )
 
         case .modelDownloadFailed:
-            return NSLocalizedString("The speech model could not be downloaded.",
-                                     comment: "Failure reason when model download fails")
+            return NSLocalizedString(
+                "The speech model could not be downloaded.",
+                comment: "Failure reason when model download fails")
 
         case .modelReservationFailed:
             return NSLocalizedString(
@@ -264,7 +294,7 @@ public extension SpeechSessionError {
         }
     }
 
-    var recoverySuggestion: String? {
+    public var recoverySuggestion: String? {
         switch self {
         case .microphonePermissionDenied:
             return NSLocalizedString(
@@ -279,8 +309,9 @@ public extension SpeechSessionError {
             )
 
         case .unsupportedLocale:
-            return NSLocalizedString("Try selecting a different language or check if the language pack is installed.",
-                                     comment: "Recovery suggestion for unsupported locale error")
+            return NSLocalizedString(
+                "Try selecting a different language or check if the language pack is installed.",
+                comment: "Recovery suggestion for unsupported locale error")
 
         case .recognitionStreamSetupFailed:
             return NSLocalizedString(
@@ -289,7 +320,7 @@ public extension SpeechSessionError {
             )
 
         case .invalidAudioDataType, .bufferConverterCreationFailed,
-             .conversionBufferCreationFailed, .audioConversionFailed:
+            .conversionBufferCreationFailed, .audioConversionFailed:
             return NSLocalizedString(
                 "Try recording audio again or check your device's microphone.",
                 comment: "Recovery suggestion for audio processing errors"
@@ -309,8 +340,7 @@ public extension SpeechSessionError {
 
         case .audioFileOutsideAllowedDirectories:
             return NSLocalizedString(
-                "Move the audio file into an allowed sandbox directory or extend " +
-                "'allowedDirectories' in FileTranscriptionOptions.",
+                "Move the audio file into an allowed sandbox directory or extend " + "'allowedDirectories' in FileTranscriptionOptions.",
                 comment: "Recovery suggestion when audio file path is not inside allowed directories"
             )
 
@@ -321,8 +351,9 @@ public extension SpeechSessionError {
             )
 
         case .audioFileTooLong:
-            return NSLocalizedString("Trim the audio file or increase the allowed duration before retrying.",
-                                     comment: "Recovery suggestion for lengthy audio file")
+            return NSLocalizedString(
+                "Trim the audio file or increase the allowed duration before retrying.",
+                comment: "Recovery suggestion for lengthy audio file")
 
         case .audioFileReadFailed:
             return NSLocalizedString(
@@ -331,12 +362,14 @@ public extension SpeechSessionError {
             )
 
         case .modelDownloadNoInternet:
-            return NSLocalizedString("Connect to the internet and try downloading the speech model again.",
-                                     comment: "Recovery suggestion when offline during model download")
+            return NSLocalizedString(
+                "Connect to the internet and try downloading the speech model again.",
+                comment: "Recovery suggestion when offline during model download")
 
         case .modelDownloadFailed:
-            return NSLocalizedString("Try again later or verify your network connection.",
-                                     comment: "Recovery suggestion when model download fails")
+            return NSLocalizedString(
+                "Try again later or verify your network connection.",
+                comment: "Recovery suggestion when model download fails")
 
         case .modelReservationFailed:
             return NSLocalizedString(
@@ -345,8 +378,9 @@ public extension SpeechSessionError {
             )
 
         case .contextSetupFailed:
-            return NSLocalizedString("Try starting transcription again or simplify the contextual strings provided.",
-                                     comment: "Recovery suggestion when context setup fails")
+            return NSLocalizedString(
+                "Try starting transcription again or simplify the contextual strings provided.",
+                comment: "Recovery suggestion when context setup fails")
 
         case .customVocabularyRequiresIdleSession:
             return NSLocalizedString(

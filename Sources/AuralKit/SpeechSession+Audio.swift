@@ -2,6 +2,7 @@ import Foundation
 @preconcurrency import AVFoundation
 
 @MainActor
+@available(iOS 26.0, macOS 26.0, *)
 extension SpeechSession {
 
     private static let microphoneTapBufferSize: AVAudioFrameCount = 2048

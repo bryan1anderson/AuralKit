@@ -1,5 +1,6 @@
 import Foundation
 
+@available(iOS 26.0, macOS 26.0, *)
 extension SpeechSession {
     /// Async stream that emits lifecycle status updates, beginning with the current status.
     public var statusStream: AsyncStream<Status> {
@@ -21,6 +22,7 @@ extension SpeechSession {
 
 #if os(iOS) || os(macOS)
     /// Stream that delivers `AudioInputInfo` updates whenever the active audio input changes.
+    @available(iOS 26.0, macOS 26.0, *)
     public var audioInputConfigurationStream: AsyncStream<AudioInputInfo?> {
         AsyncStream { [weak self] continuation in
             let id = UUID()
@@ -38,6 +40,7 @@ extension SpeechSession {
 #endif
 
     /// Progress of the ongoing model download, if any.
+    @available(iOS 26.0, macOS 26.0, *)
     public var modelDownloadProgress: Progress? {
         get async {
             await modelManager.currentDownloadProgress
@@ -45,6 +48,7 @@ extension SpeechSession {
     }
 
     /// Returns `true` when voice activation has been configured for the session.
+    @available(iOS 26.0, macOS 26.0, *)
     public var isVoiceActivationEnabled: Bool {
         voiceActivationConfiguration != nil
     }

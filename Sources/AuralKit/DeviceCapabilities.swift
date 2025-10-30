@@ -2,6 +2,7 @@ import Foundation
 import Speech
 
 /// Snapshot of the speech-recognition capabilities that are currently available on the device.
+@available(iOS 26.0, macOS 26.0, *)
 public struct DeviceCapabilities: Sendable {
     /// Indicates whether the device can host `SpeechTranscriber`.
     public let supportsSpeechTranscriber: Bool
@@ -36,6 +37,7 @@ public struct DeviceCapabilities: Sendable {
 }
 
 @MainActor
+@available(iOS 26.0, macOS 26.0, *)
 extension SpeechSession {
     /// Returns a snapshot of currently supported and installed locales along with transcriber availability.
     ///

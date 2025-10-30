@@ -4,6 +4,7 @@ import Speech
 @preconcurrency import AVFoundation
 #endif
 
+@available(iOS 26.0, macOS 26.0, *)
 public extension SpeechSession {
 
     /// Default reporting options: provides partial results and alternative transcriptions.
@@ -20,6 +21,7 @@ public extension SpeechSession {
 
 #if os(iOS)
     /// Declarative wrapper describing how `SpeechSession` should configure `AVAudioSession` on iOS.
+    @available(iOS 26.0, macOS 26.0, *)
     struct AudioSessionConfiguration: Sendable {
         /// High-level audio category applied before starting capture.
         public let category: AVAudioSession.Category

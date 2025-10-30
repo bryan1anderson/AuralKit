@@ -1,6 +1,7 @@
 import Foundation
 
 @MainActor
+@available(iOS 26.0, macOS 26.0, *)
 extension SpeechSession {
     /// Update the session status and emit changes when state transitions occur.
     func setStatus(_ newStatus: Status) {

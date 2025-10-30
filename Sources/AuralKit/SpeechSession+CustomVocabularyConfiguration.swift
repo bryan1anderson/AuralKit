@@ -4,6 +4,7 @@ import CryptoKit
 import OSLog
 
 @MainActor
+@available(iOS 26.0, macOS 26.0, *)
 extension SpeechSession {
 
     /// Configure the session's custom vocabulary, compiling assets as needed.

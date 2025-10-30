@@ -1,6 +1,7 @@
 import Foundation
 
 /// Errors that can occur during speech transcription operations.
+@available(iOS 26.0, macOS 26.0, *)
 public enum SpeechSessionError: LocalizedError {
     /// Microphone permission was denied or not granted.
     case microphonePermissionDenied
